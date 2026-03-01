@@ -1,11 +1,16 @@
 pipeline {
     agent any
 
+    tools {
+        nodejs 'NodeJS-18'
+    }
+
     stages {
 
-        stage('Install Node') {
+        stage('Check Node Version') {
             steps {
                 sh 'node -v'
+                sh 'npm -v'
             }
         }
 
